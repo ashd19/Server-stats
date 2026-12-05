@@ -42,13 +42,29 @@ Linux with `bash`, `awk`, `df`, `ps` (procps) and `who`. No other dependencies.
    sudo ./server-stats.sh
    ```
 
+## slow-check.sh
+
+Separate triage script for when the server feels slow, an alternative to opening `htop`. Takes live 1 second samples and shows:
+
+- Load average vs core count (flagged `HIGH` when 1 minute load exceeds the cores)
+- CPU busy % and I/O wait % (high I/O wait with low CPU means the server is stuck on disk)
+- Swap in use (swapping usually means memory pressure)
+- Top 5 processes by CPU right now
+
+```bash
+chmod +x slow-check.sh
+./slow-check.sh
+```
+
+Needs `top` (procps) on top of the requirements above. Takes about 2 seconds. Top CPU comes from a live `top` sample, so a process spiking right now shows up, unlike the lifetime average in `server-stats.sh`.
+
 ## Tests
 
 ```bash
 ./tests/run.sh
 ```
 
-Unit tests run on any machine with bash, using fixture data. On Linux the run also includes an end-to-end smoke test.
+Covers both scripts. Unit tests run on any machine with bash, using fixture data. On Linux the run also includes end-to-end smoke tests.
 
 ## Notes
 
